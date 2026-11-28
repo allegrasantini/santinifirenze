@@ -31,6 +31,19 @@
       .elior-photos { grid-template-columns:1fr; }
       .elior-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
     }
+    .natale-hero { grid-template-columns:minmax(0,2fr) minmax(0,3fr); place-items:center stretch; min-height:0; background:#271a13; }
+    .natale-hero .hero__media { position:static; grid-column:2; grid-row:1; display:flex; justify-content:center; }
+    .natale-hero .hero__media::after { content:none; }
+    .natale-hero .hero__media img { display:block; width:auto; max-width:100%; height:auto; max-height:88svh; object-fit:contain; object-position:center; }
+    .natale-hero .hero__copy { grid-column:1; grid-row:1; width:100%; padding:clamp(2rem,7vw,7rem); }
+    .natale-indossata { margin:1rem auto 0; width:min(100% - 2rem,44rem); }
+    .natale-indossata img { display:block; width:100%; height:auto; }
+    @media (max-width:640px) {
+      .natale-hero { grid-template-columns:minmax(0,1fr); }
+      .natale-hero .hero__media { grid-column:1; }
+      .natale-hero .hero__media img { width:100%; max-height:none; }
+      .natale-hero .hero__copy { grid-column:1; grid-row:2; padding:1.5rem; }
+    }
   </style>
 </head>
 <body>
@@ -46,9 +59,9 @@
   </div>
 </header>
 
-<section class="hero elior-hero" aria-label="Elior Moka in evidenza">
+<section class="hero elior-hero natale-hero" aria-label="Elior Moka in evidenza">
   <div class="hero__media">
-    <img src="img/web/elior-moka-braccio-visibile.jpg" alt="Elior Moka indossata sotto un portico fiorentino" width="1536" height="1024" fetchpriority="high">
+    <img src="img/web/elior-natale-camino.jpg" alt="Elior Moka accanto a una donna seduta vicino al camino acceso" width="1122" height="1402" fetchpriority="high">
   </div>
   <div class="wrap hero__copy">
     <h1>Elior a Firenze</h1>
@@ -57,6 +70,10 @@
     </div>
   </div>
 </section>
+
+<figure class="natale-indossata">
+  <img src="img/web/elior-natale-indossata.jpg" alt="Elior Moka indossata mentre la modella cammina accanto all’albero di Natale" width="1122" height="1402" loading="lazy">
+</figure>
 
 <section class="elior-campaign" id="elior" aria-labelledby="elior-title">
   <div class="wrap elior-heading">
